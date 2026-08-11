@@ -7,9 +7,11 @@ const router = new Router();
 // *API (.../api/v1/auth/users/...)
 
 //* USER
-router.get("/test", usersController.getUsers);
-// router.post("/registration");
-// router.post("/login");
+router.get("/get_all", usersController.getUsers);
+// router.get("/get_one:uid") // получение данных пользователя по UID
+router.post("/registration", usersController.registrationUser);
+router.post("/login", usersController.loginUser);
+// router.get("/unlogin:uid") // выход из системы
 
 //* GROUP
 // router.get("/group"); // получение данных группы

@@ -15,7 +15,7 @@ const app = express();
 const jsonParser = express.json({ limit: "10mb" });
 
 const router = require("./src/routers/index");
-const checkStatusCookie = require("./src/model/common/checkStatusCookie");
+const checkStatusCookie = require("./src/model/common/exempleCheckStatusCookie");
 
 console.log(`HELLOW, run process => `, process.env.NODE_ENV); // test
 
@@ -65,21 +65,23 @@ app.use(async (req, _res, next) => {
 });
 
 // *: проверка AUTH по URL: .../api/v1/auth/
-app.use("/api/v1/auth", async (req, res, next) => {
-  try {
-    // console.log(`--->> проверка AUTH: .../api/v1/auth${req.path}`);
-    const cookiesAll = req.headers.cookie;
-    const resultStatus = await checkStatusCookie(cookiesAll);
+// app.use("/api/v1/auth", async (req, res, next) => {
+//   try {
+//     // console.log(`--->> проверка AUTH: .../api/v1/auth${req.path}`);
+//     const cookiesAll = req.headers.cookie;
+//     console.log(`cookies::: `, cookiesAll); // test
 
-    if (!resultStatus.result) throw new Error("Сессия не подтвердилась!");
+//     const resultStatus = await checkStatusCookie(cookiesAll);
 
-    next();
-  } catch (err) {
-    console.log(`Ошибка проверки cookie: `, err);
-    res.sendStatus(401);
-    next(err);
-  }
-});
+//     if (!resultStatus.result) throw new Error("Сессия не подтвердилась!");
+
+//     next();
+//   } catch (err) {
+//     console.log(`Ошибка проверки cookie: `, err);
+//     res.sendStatus(401);
+//     next(err);
+//   }
+// });
 
 // app.use("/", (req, res, next) => {
 //   // console.log(`BODY:::: `, req.body); // test
