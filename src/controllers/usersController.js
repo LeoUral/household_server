@@ -15,16 +15,17 @@ class UserController {
    */
   async getUsers(req, res) {
     try {
-      const test = "test good";
+      console.log(`GET ALL USERS`); // test
 
       const db = req.db;
 
-      const result = await db.collection("users").find({}).toArray();
-      console.log(result); // test
+      const data = await db.collection("users").find({}).toArray();
+      console.log(data); // test
 
-      res.json({ result });
+      res.json(data);
     } catch (err) {
       console.log(`ERROR: `, err);
+      res.json([]);
     }
   }
 
