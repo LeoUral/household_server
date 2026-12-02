@@ -16,6 +16,7 @@ const jsonParser = express.json({ limit: "10mb" });
 
 const router = require("./src/routers/index");
 const checkStatusCookie = require("./src/model/common/exempleCheckStatusCookie");
+const cookieParser = require("cookie-parser");
 
 console.log(`HELLOW, run process => `, process.env.NODE_ENV); // test
 
@@ -42,7 +43,8 @@ console.log(`HELLOW, run process => `, process.env.NODE_ENV); // test
 // app.use(cors()); // отключает CORS
 app.use(
   cors({
-    // origin: whitelist, // включить при работе с Frontend
+    // origin: whitelist, // todo: включить при работе с Frontend
+    origin: "http://localhost:5173", // * точный origin, НЕ "*"
     optionsSuccessStatus: 200, // some legacy browsers (IE11, various SmartTVs) choke on 204
     methods: "GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS",
     credentials: true,
@@ -53,6 +55,7 @@ app.use(
 );
 app.use(jsonParser);
 app.use(express.urlencoded());
+app.use(cookieParser());
 
 //* объект подключения к DB -> mongodb
 app.use(async (req, _res, next) => {
@@ -64,7 +67,7 @@ app.use(async (req, _res, next) => {
   }
 });
 
-// *: проверка AUTH по URL: .../api/v1/auth/
+// todo: проверка AUTH по URL: .../api/v1/auth/
 // app.use("/api/v1/auth", async (req, res, next) => {
 //   try {
 //     // console.log(`--->> проверка AUTH: .../api/v1/auth${req.path}`);
